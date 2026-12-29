@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Demostración: garantías del taller</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='2' width='24' height='28' rx='3' fill='%2312324f'/><path d='M9 16l5 5 9-10' stroke='white' stroke-width='3.5' fill='none'/></svg>">
+<style>:root{
+  --tinta:#12324f; --suave:#4b647a; --papel:#fff; --copia:#dce9f4; --fondo:#f1f6fa; --linea:#b9cbda;
+  --folio:#c3271b; --verde:#17693a; --verde-f:#dff2e5; --ambar:#7a4f00; --ambar-f:#fff0c9; --rojo-f:#fde6e3;
+  --rotulo:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:19px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
+body{margin:0;padding-bottom:3rem}
+h1,h2,h3{font-family:var(--rotulo);line-height:1.15;margin:0;font-weight:600}
+h1{font-size:1.9rem} h2{font-size:1.35rem} h3{font-size:1.05rem}
+p{margin:0}
+header{background:var(--tinta);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 2rem;padding:.5rem 1.5rem}
+header strong{font-family:var(--rotulo);font-size:1.1rem}
+nav{display:flex;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:.65rem 1.1rem;border-radius:8px;font-size:1.05rem}
+nav a:hover{background:#ffffff1f}
+nav a[aria-current]{background:#fff;color:var(--tinta);font-weight:600}
+#yo{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem}
+#yo button{background:none;border-color:transparent;color:#fff;font-weight:400;text-decoration:underline;text-underline-offset:4px;padding:.4rem .5rem;min-height:44px}
+#yo button:hover{background:#ffffff1f}
+.entrada{max-width:27rem;margin:8vh auto 0}
+main{max-width:1180px;margin:0 auto;padding:1.5rem;outline:0}
+main.ancha{max-width:1500px}
+section{margin-top:2.2rem}
+.cabeza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;margin-bottom:.8rem}
+.nota{color:var(--suave)}
+
+button,.boton{font:600 1rem/1.2 "Segoe UI",sans-serif;min-height:50px;padding:.6rem 1.3rem;border-radius:10px;border:2px solid var(--tinta);
+  background:var(--papel);color:var(--tinta);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.boton:hover{background:var(--copia)}
+button.fuerte{background:var(--tinta);color:#fff} button.fuerte:hover{background:#1d4a73}
+button.grande{font-size:1.25rem;min-height:66px;padding:.8rem 2rem}
+button.liso{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:.5rem}
+button.peligro{color:var(--folio)}
+button:disabled{background:#e3e9ee;border-color:#c5d0d9;color:#5d6f7e;cursor:not-allowed}
+:focus-visible{outline:4px solid #f0a500;outline-offset:2px}
+
+.soltar{border:3px dashed #7fa3c1;border-radius:18px;background:var(--copia);padding:2.2rem 1.5rem;text-align:center;display:grid;gap:.9rem;justify-items:center}
+.soltar.encima{border-color:var(--tinta);background:#c5dbed}
+.soltar p{max-width:34rem}
+
+/* Cada orden es una hoja del taller: talón con folio rojo, línea de corte y contenido. */
+.hojas{display:grid;gap:.7rem;list-style:none;margin:0;padding:0}
+.hoja{background:var(--papel);border:1px solid var(--linea);border-radius:10px;display:grid;grid-template-columns:8.5rem 1fr auto;align-items:stretch}
+.talon{border-right:3px dashed var(--linea);padding:.8rem .6rem;display:grid;place-content:center;text-align:center;font-size:.82rem;color:var(--suave);line-height:1.2}
+.talon b{font:600 1.75rem/1.1 var(--rotulo);color:var(--folio);display:block;overflow-wrap:anywhere}
+.hoja .que{padding:.8rem 1.1rem;min-width:0;display:grid;align-content:center;gap:.15rem}
+.hoja .hacer{padding:.8rem 1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:flex-end}
+.hoja .detalle{grid-column:1/-1;border-top:1px solid var(--linea);padding:1rem 1.1rem;display:grid;gap:.8rem}
+.titulo{font-weight:600;font-size:1.1rem}
+.hoja.toca{border:3px solid #f0a500}
+.numero{font:600 1.7rem/1.1 var(--rotulo);user-select:all;overflow-wrap:anywhere}
+.ok{color:var(--verde);font-weight:600}.mal{color:var(--folio);font-weight:600}.ojo{color:var(--ambar);font-weight:600}
+.trabaja::before{content:"";display:inline-block;width:.9em;height:.9em;border:3px solid var(--linea);border-top-color:var(--tinta);border-radius:50%;margin-right:.5em;vertical-align:-.1em;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.trabaja::before{animation:none}}
+
+.franja{border-radius:12px;padding:1rem 1.2rem;background:var(--ambar-f);color:#4d3300}
+.franja.rojo{background:var(--rojo-f);color:#7c140b}.franja.bien{background:var(--verde-f);color:#0d4a27}
+.franja ul{margin:.4rem 0 0;padding:0;list-style:none;display:grid;gap:.3rem}
+.franja li{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;justify-content:space-between}
+.franja li button{min-height:42px;padding:.3rem .9rem}
+.ir{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;flex:1 1 18rem}
+.ir:hover{background:none!important}.ir:focus-visible{outline:4px solid #f0a500}
+
+.revision{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8rem;align-items:start;margin-top:1rem}
+.visor{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;border:1px solid var(--linea);border-radius:10px;background:#cbd8e3;padding:.6rem;display:grid;gap:.8rem}
+.visor figure{margin:0}.visor img{width:100%;display:block;background:#fff;cursor:zoom-in}
+.visor img.cerca{width:220%;cursor:zoom-out}
+.visor figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.2rem .3rem}
+.visor figcaption button{min-height:40px;padding:.2rem .8rem;font-size:.9rem}
+fieldset{border:0;margin:0 0 1.6rem;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem}
+legend{font:600 1.2rem var(--rotulo);margin-bottom:.6rem;padding:0}
+label{display:grid;gap:.2rem;align-content:start;min-width:0;font-weight:600;font-size:.95rem}
+label.todo,.todo{grid-column:1/-1}
+input,select,textarea{font:400 1.05rem "Segoe UI",sans-serif;color:var(--tinta);width:100%;min-height:50px;padding:.5rem .7rem;border:2px solid #8aa3b8;border-radius:8px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input[type=checkbox]{width:26px;height:26px;min-height:0;flex:none}
+.falta input,.falta select,.falta textarea{border-color:var(--folio);background:#fff7f6}
+.duda input,.duda select,.duda textarea{border-color:#c98a00;background:#fffaf0}
+.casilla{display:flex;align-items:center;gap:.7rem;font-weight:400}
+.partes{display:grid;gap:.5rem}
+.parte{display:grid;grid-template-columns:1.2fr 1.5fr 5rem auto;gap:.5rem}
+.revision .parte{grid-template-columns:1fr 5rem auto}.revision .parte [data-p=numero]{grid-column:1/-1}.revision .parte+.parte{border-top:1px solid var(--linea);padding-top:.6rem}
+td select[data-permiso]{min-width:18rem}
+.parte button{padding:.3rem .8rem}
+.pie{position:sticky;bottom:0;background:var(--fondo);border-top:2px solid var(--linea);padding:.9rem 0;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.pie .fuerte{flex:1 1 18rem}
+
+.tabla{overflow-x:auto;background:var(--papel);border:1px solid var(--linea);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid #dbe5ed;vertical-align:middle}
+th{font-size:.9rem;color:var(--suave);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.f{font:600 1.2rem var(--rotulo);color:var(--folio)}
+td select{min-width:10.5rem}
+.d{text-align:right;font-variant-numeric:tabular-nums}
+.resumen{font-size:1.15rem}
+.formulario{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem 1rem;align-items:end}
+.bloque{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:1.3rem;display:grid;gap:1rem}
+.linea{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end}.linea label{flex:1 1 12rem}
+.fichas{display:flex;flex-wrap:wrap;gap:.5rem}
+.fichas button{border-radius:999px;font-weight:400}
+.fichas button[aria-pressed=true]{background:var(--tinta);color:#fff;font-weight:600}
+.corta{max-width:16rem}.captura section{margin-top:1.2rem}.captura .pie{margin-top:1.2rem}
+
+/* Guía: los pasos se siguen en orden, por eso van numerados. */
+.indice{gap:.5rem;margin:1.2rem 0}
+.paso{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:1.4rem 1.6rem;margin-top:1.2rem;scroll-margin-top:1rem}
+.paso>header{background:none;color:inherit;padding:0;display:flex;flex-wrap:nowrap;gap:1.1rem;align-items:center}
+.paso>header b{font:600 2.6rem/1 var(--rotulo);color:var(--folio);min-width:1.6rem}
+.paso>header p{color:var(--suave)}
+.paso ol{margin:1rem 0;padding-left:1.5rem;display:grid;gap:.55rem;max-width:44rem}
+.paso a{color:inherit;font-weight:600}
+.paso .tabla{margin-top:1rem}.paso td:first-child{font-weight:600;width:34%}
+.control{background:var(--copia);border-radius:8px;padding:.8rem 1rem}
+@media print{
+  html{font-size:12pt;background:#fff}body>header,.indice,button{display:none!important}
+  main{padding:0;max-width:none}.paso{break-inside:avoid;padding:.8rem 1rem;margin-top:.7rem}.paso a{text-decoration:none}
+}
+
+#aviso{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:.9rem 1.6rem;border-radius:12px;font-size:1.1rem;max-width:min(92vw,40rem);visibility:hidden;z-index:5}
+#aviso.ver{visibility:visible}#aviso.malo{background:#9c1d13}
+dialog{border:0;border-radius:16px;padding:1.6rem;width:min(92vw,34rem);color:inherit;box-shadow:0 20px 60px #0b233a66}
+dialog::backdrop{background:#0b233a99}
+dialog form{display:grid;gap:1rem}
+.botones{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:flex-end}
+
+@media (max-width:900px){
+  .revision{grid-template-columns:minmax(0,1fr)}.visor{position:static;max-height:60vh}
+  .hoja{grid-template-columns:6.5rem 1fr}.hoja .hacer{grid-column:1/-1;border-top:1px solid var(--linea);justify-content:stretch}.hoja .hacer button{flex:1}
+}
+@media (max-width:560px){main{padding:1rem}fieldset{grid-template-columns:1fr}.parte{grid-template-columns:1fr 1fr}nav a{padding:.6rem .7rem}}
+
+td a{color:inherit}
+
+.demo{border-radius:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;padding:.6rem 1.5rem}.demo label{display:flex;align-items:center;gap:.6rem}.demo select{width:auto}#salir,#miclave{display:none}@media print{.demo{display:none}}
+</style>
+</head>
+<body>
+<div class="franja demo"><span><b>Demostración.</b> Los datos son inventados, nada se envía y todo se borra al cerrar.</span>
+<label>Ver como <select id="rol-demo"><option value="admin">Administrador</option><option value="garantias">Garantías</option><option value="tecnico">Técnico</option></select></label></div>
+<header>
+  <strong>Herramientas Industriales de Juárez</strong>
+  <nav aria-label="Secciones">
+    <a href="#garantias">Garantías</a><a href="#taller">Taller</a><a href="#registro">Registro</a><a href="#guia">Guía</a><a href="#ajustes">Ajustes</a>
+  </nav>
+  <div id="yo" hidden><span></span><button id="miclave">Mi contraseña</button><button id="salir">Salir</button></div>
+</header>
+<main id="vista" tabindex="-1"></main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<dialog id="dialogo"></dialog>
+<input type="file" id="archivos" multiple accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.bmp,.webp" hidden>
+<template id="guia-demo"><div class="cabeza"><h1>Instrucción de trabajo: garantías</h1><button type="button" data-a="imprimir">Imprimir guía</button></div>
+<p class="nota">HERRAMIENTAS INDUSTRIALES DE JUAREZ S.A. DE C.V.</p>
+<p class="resumen">Cada herramienta en garantía sigue estos cinco pasos, siempre en este orden.</p>
+<p>Entra siempre con tu propio usuario: cada orden guarda quién la trabajó. Si el equipo es compartido, da clic en <strong>Salir</strong> al terminar. Desde fuera del taller, primero llega un código a tu correo y después entras con tu usuario.</p>
+<nav class="indice" aria-label="Pasos">
+  <button data-a="paso" data-p="p1">1. Recibir</button><button data-a="paso" data-p="p2">2. Reparar y capturar</button><button data-a="paso" data-p="p3">3. Agregar el ticket</button><button data-a="paso" data-p="p4">4. Revisar y enviar</button><button data-a="paso" data-p="p5">5. Anotar y dar seguimiento</button><button data-a="paso" data-p="ayuda">Si algo sale mal</button>
+</nav>
+
+<article class="paso" id="p1"><header><b>1</b><div><h2>Recibir la herramienta</h2><p>Lo hace quien atiende el mostrador, en cuanto llega.</p></div></header>
+  <ol>
+    <li>Abre <a href="#taller">Taller</a> y llena <strong>Llegó una herramienta</strong>.</li>
+    <li>Usa como folio el número de la orden de trabajo en papel.</li>
+    <li>Pide la factura o ticket, escribe su fecha y su número, y guárdalo con la hoja blanca.</li>
+    <li>Da la copia azul al cliente. Sin ella no puede recoger la herramienta.</li>
+  </ol>
+  <p class="control"><strong>Antes de seguir:</strong> la compra tiene menos de un año y el ticket se lee bien.</p></article>
+
+<article class="paso" id="p2"><header><b>2</b><div><h2>Reparar y capturar</h2><p>Lo hace el técnico. Tiene un mes desde que llegó.</p></div></header>
+  <ol>
+    <li>Mira en <a href="#taller">Taller</a> cuál lleva más días y empieza por esa. Si alguna dice <strong>Te la regresaron</strong>, corrige primero esa.</li>
+    <li>Al terminar la reparación, da clic en <strong>Capturar reparación</strong> y copia los datos de la placa.</li>
+    <li>Toca lo que falló y cada pieza que cambiaste. Escribe el <strong>número de parte</strong> y la cantidad.</li>
+    <li>Revisa la fecha de reparación y da clic en <strong>Terminar captura</strong>. Si te falta un dato, sal y síguele después: lo escrito se guarda.</li>
+    <li>Entrega la hoja y el ticket a la persona encargada de garantías.</li>
+  </ol>
+  <p class="control"><strong>Antes de seguir:</strong> ninguna pieza está sin número de parte. Sin él, la garantía no se puede enviar.</p></article>
+
+<article class="paso" id="p3"><header><b>3</b><div><h2>Agregar el ticket</h2><p>Lo hace la persona encargada de garantías.</p></div></header>
+  <ol>
+    <li>Escanea la factura o ticket, o tómale una foto.</li>
+    <li>En <a href="#garantias">Garantías</a> busca la orden en <strong>Por revisar</strong> y da clic en <strong>Revisar</strong>.</li>
+    <li>Da clic en <strong>Agregar factura o ticket</strong> y elige el archivo. Bosch no acepta la garantía sin él.</li>
+  </ol>
+  <p><strong>Solo si está activada la lectura automática:</strong> también puedes escanear juntas las órdenes de trabajo llenas y sus tickets, hasta 40 hojas, y soltarlas en Garantías. Se leen y se separan solas.</p>
+  <p class="control" style="margin-top:1rem"><strong>Antes de seguir:</strong> el ticket que se ve en pantalla es el de esa orden.</p></article>
+
+<article class="paso" id="p4"><header><b>4</b><div><h2>Revisar y enviar</h2><p>Lo hace la persona encargada de garantías, con la hoja a la vista.</p></div></header>
+  <ol>
+    <li>Abre la orden con <strong>Revisar</strong>. A la izquierda están las hojas escaneadas y a la derecha los datos.</li>
+    <li>Completa lo que está en rojo.</li>
+    <li>Compara lo que está en amarillo con la hoja. Si es correcto, da clic en <strong>Está bien</strong>.</li>
+    <li>Da clic en <strong>Enviar</strong>. Se abre una ventana del portal y se llena sola. No la uses mientras se llena.</li>
+    <li>Cuando la orden aparezca en <strong>Te toca a ti</strong>, completa en la ventana del portal lo que la lista te pida y da el clic final ahí.</li>
+    <li>En SIISA, después de grabar el folio, captura las piezas y luego da clic en <strong>Ya terminé</strong>.</li>
+  </ol>
+  <p class="control"><strong>Antes del clic final:</strong> modelo, fechas y números de parte son iguales a los de la hoja. Un dato equivocado es la causa más fácil de evitar de un rechazo.</p></article>
+
+<article class="paso" id="p5"><header><b>5</b><div><h2>Anotar y dar seguimiento</h2><p>Al terminar de enviar, y después una vez por semana.</p></div></header>
+  <ol>
+    <li>Copia en la hoja blanca el número de garantía y el monto que aparecen en <strong>Anota estos números en la hoja</strong>.</li>
+    <li>Da clic en <strong>Ya lo anoté</strong> y archiva la hoja.</li>
+    <li>Cada semana abre <a href="#registro">Registro</a>, entra a cada portal y cambia el estado de las que ya respondieron.</li>
+    <li>Si rechazaron una, escribe el motivo. Si se puede arreglar, usa <strong>Corregir y reenviar</strong>.</li>
+  </ol>
+  <p class="control"><strong>Para cerrar:</strong> toda hoja archivada tiene su número de garantía escrito.</p></article>
+
+<article class="paso" id="ayuda"><h2>Si algo sale mal</h2>
+  <div class="tabla"><table><thead><tr><th>Lo que ves<th>Lo que haces</tr></thead><tbody>
+    <tr><td>Falta o está mal un dato de la reparación<td>Da clic en <strong>Regresar al técnico</strong> y escribe qué corregir. Cuando termine, vuelve sola a <strong>Por revisar</strong>.
+    <tr><td>No hay números de parte<td>Regrésala al técnico. Si solo falta un número, búscalo por modelo con el botón de la revisión.
+    <tr><td>La garantía de un año venció<td>Revisa la fecha de compra contra el ticket. Si es correcta, no aplica garantía.
+    <tr><td>No se lee el número de serie<td>Deja la casilla vacía. El programa pone lo que pide cada portal: «ilegible» o «999».
+    <tr><td>El portal pide entrar o confirmar que no eres un robot<td>Hazlo en la ventana del portal. El programa sigue solo. En SIISA cuida la contraseña: solo da 4 intentos.
+    <tr><td>¿Sí se envió?<td>Busca la orden en el portal antes de contestar. Si está, da clic en <strong>Sí se envió</strong> y escribe su número. Si no está, <strong>No se envió</strong>.
+    <tr><td>La lectura automática falló<td>Revisa el internet y usa <strong>Volver a leer las hojas</strong>. También puedes escribir los datos a mano.
+    <tr><td>La marca no tiene portal, como Husky<td>Tramítala por fuera y guarda su número con <strong>Ya la metí yo</strong> para que quede en el registro.
+    <tr><td>Olvidaste tu contraseña<td>Pide una nueva al administrador. Se crea en Ajustes, en Empleados. Tras 5 intentos fallidos hay que esperar 5 minutos.
+    <tr><td>No te deja enviar desde otro equipo<td>Es normal. Revisa los datos donde quieras, pero envía desde la computadora del taller, porque ahí se abre el portal.
+    <tr><td>No abre en tu celular o en otra computadora<td>Pide que agreguen tu correo a la lista de Cloudflare, y revisa que la computadora del taller esté encendida, con Garantías abierto.
+    <tr><td>La página no abre<td>Abre «Garantías» desde el escritorio. No cierres la ventana del portal mientras se llena.
+  </tbody></table></div></article>
+</template>
+<script>// Servidor de mentira para la demostración: todo vive en esta pestaña y se pierde al cerrarla.
+(() => {
+  const dia = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString('en-CA'); };
+  const NOMBRES = {tecnico: 'Beto (técnico)', garantias: 'Caro (garantías)', admin: 'Ale (administra)'};
+  const PORTALES = {toolcommerce: 'Tool Commerce', bosch: 'Bosch', siisa: 'SIISA'};
+  const pieza = (numero, descripcion, cantidad = 1) => ({numero, descripcion, cantidad});
+  const portalDe = m => /black|dewalt|stanley/i.test(m) ? 'toolcommerce' : /bosch|dremel|skil/i.test(m) ? 'bosch' : /husky/i.test(m) ? 'ninguno' : '';
+  let rol = 'admin', serie = 100;
+  const ordenes = [];
+  const nueva = (estado, datos, mas = {}) => {
+    const o = {id: ++serie, estado, folio_portal: '', monto: null, mensaje: '', faltan: [], anotado: 0, enviada: '', paginas: [], historia: [],
+      datos: {partes: [], dudas: [], sugeridos: [], portal: portalDe(datos.marca || ''), cliente: datos.cliente_escrito || '', ...datos}, ...mas};
+    ordenes.unshift(o); anotar(o, 'Registrada'); return o;
+  };
+  const anotar = (o, texto) => o.historia.push({cuando: `${dia(0)}T${new Date().toTimeString().slice(0, 5)}`, texto: `${texto} (${NOMBRES[rol]})`});
+  const hojas = () => [{id: ++serie, tipo: 'orden'}, {id: ++serie, tipo: 'comprobante'}];
+
+  nueva('enviada', {folio: '1571', marca: 'DeWalt', modelo: 'DWD024-B3', cliente_escrito: 'Ana Ejemplo', fecha_recepcion: dia(60)}, {folio_portal: '000000101', monto: 522.4, enviada: dia(35), anotado: 1});
+  nueva('aprobada', {folio: '1572', marca: 'Bosch', modelo: 'GSB 550 RE', cliente_escrito: 'Luis Ejemplo', fecha_recepcion: dia(50)}, {folio_portal: '000000102', enviada: dia(20), anotado: 1});
+  nueva('rechazada', {folio: '1573', marca: 'Stanley', modelo: 'STGS7115', cliente_escrito: 'Eva Ejemplo', fecha_recepcion: dia(45), fecha_compra: dia(120), fecha_reparacion: dia(30), partes: [pieza('EJEMPLO-01', 'Interruptor')], falla: 'No enciende', motivo: 'Fecha equivocada'}, {folio_portal: '000000103', monto: 310, enviada: dia(15), anotado: 1});
+  nueva('taller', {folio: '1601', herramienta: 'Rotomartillo', marca: 'Bosch', modelo: 'GBH 220', cliente_escrito: 'Rosa Ejemplo', fecha_recepcion: dia(41), fecha_compra: dia(200), numero_factura: 'T-88'});
+  nueva('taller', {folio: '1602', herramienta: 'Taladro', marca: 'DeWalt', modelo: 'DWD024-B3', cliente_escrito: 'Tienda Ejemplo', fecha_recepcion: dia(23), fecha_compra: dia(90)});
+  nueva('revisar', {folio: '1603', marca: 'DeWalt', modelo: 'G720X-B3', cliente_escrito: 'Tienda Ejemplo', fecha_recepcion: dia(30), fecha_compra: dia(150), fecha_reparacion: dia(8), falla: 'Saca chispas',
+    partes: [pieza('EJEMPLO-02', 'Armadura'), pieza('EJEMPLO-03', 'Carbones', 2)], codigo_falla: 'INDUCIDO', dudas: ['modelo']}, {paginas: hojas()});
+  nueva('revisar', {folio: '1604', marca: 'Black & Decker', modelo: 'TM500', cliente_escrito: 'Omar Ejemplo', fecha_recepcion: dia(20), fecha_compra: dia(80), fecha_reparacion: dia(6), falla: 'No enciende', partes: [pieza('EJEMPLO-04', 'Interruptor')], codigo_falla: 'INTERRUPTOR'}, {paginas: hojas()});
+  nueva('revisar', {folio: '1605', marca: 'Skil', modelo: '9002', cliente_escrito: 'Irma Ejemplo', fecha_recepcion: dia(12), fecha_compra: dia(400), numero_factura: 'F-12', fecha_reparacion: dia(3), fecha_entrega: dia(2), partes: [], falla: 'Hace ruido'}, {paginas: hojas()});
+
+  // Versión corta de las reglas reales (reglas.py).
+  const meses = (f, n) => { const d = new Date(f + 'T12:00'); d.setMonth(d.getMonth() + n); return d.toLocaleDateString('en-CA'); };
+  function evaluar(o) {
+    const d = o.datos, b = [], a = [], falta = (campo, texto) => b.push({campo, texto});
+    if (o.estado !== 'revisar') return [b, a];
+    if (!d.portal) falta('portal', 'Elige a qué portal va esta marca.');
+    if (d.portal === 'ninguno') falta('portal', 'Esta marca no tiene portal. Cuando la tramites por tu cuenta, guarda aquí su número.');
+    for (const [c, n] of [['folio', 'folio de la orden'], ['cliente', 'nombre del cliente'], ['modelo', 'modelo'], ['fecha_compra', 'fecha de compra'], ['fecha_recepcion', 'fecha en que llegó']])
+      if (!d[c]) falta(c, `Falta: ${n}.`);
+    if (!d.partes.length) falta('partes', 'No hay números de parte. Regrésala al técnico para que los anote.');
+    else if (d.partes.some(p => !p.numero)) falta('partes', 'Hay una pieza sin número de parte. Pídeselo al técnico o búscalo por modelo.');
+    if (d.fecha_compra && d.fecha_recepcion && d.fecha_recepcion > meses(d.fecha_compra, 12)) falta('fecha_compra', `La garantía de un año venció el ${meses(d.fecha_compra, 12).split('-').reverse().join('/')}, antes de que llegara.`);
+    if (d.portal === 'siisa' && !(d.encuesta_calidad && d.encuesta_atencion && d.encuesta_seguimiento)) falta('encuesta_calidad', 'Falta contestar la encuesta con lo que dijo el cliente.');
+    if (d.portal === 'bosch' && !d.numero_factura) falta('numero_factura', 'Bosch pide el número de factura o ticket.');
+    if (d.portal === 'bosch' && !o.paginas.some(p => p.tipo === 'comprobante')) falta('paginas', 'Bosch pide la factura o ticket. Agrégala.');
+    if ((d.dudas || []).includes('modelo')) a.push({campo: 'modelo', texto: 'No se lee bien: modelo. Compáralo con la hoja.'});
+    if ((d.sugeridos || []).includes('fecha_reparacion')) a.push({campo: 'fecha_reparacion', texto: 'La hoja no trae fecha de reparación. Puse una estimada: confírmala.'});
+    return [b, a];
+  }
+  function ver(o, todo) {
+    const [bloqueos, avisos] = evaluar(o), d = o.datos;
+    const r = {id: o.id, folio: d.folio || '', estado: o.estado, folio_portal: o.folio_portal, monto: o.monto, mensaje: o.mensaje, faltan: o.faltan, anotado: o.anotado, enviada: o.enviada,
+      cliente: d.cliente || '', marca: d.marca || '', modelo: d.modelo || '', herramienta: d.herramienta || '', portal: d.portal || '', motivo: d.motivo || '', nota: d.nota || '', capturada: !!d.capturada,
+      dias: d.fecha_recepcion ? Math.round((new Date(dia(0)) - new Date(d.fecha_recepcion)) / 864e5) : null, bloqueos, avisos};
+    return structuredClone(todo ? {...r, datos: d, paginas: o.paginas, historia: o.historia} : r);
+  }
+  class Falla extends Error { constructor(texto, codigo = 409) { super(texto); this.codigo = codigo; } }
+  function enviar(o) {
+    if (evaluar(o)[0].length) throw new Falla(evaluar(o)[0][0].texto);
+    const paso = (ms, f) => setTimeout(() => { if (['cola', 'enviando'].includes(o.estado)) f(); }, ms), n = PORTALES[o.datos.portal];
+    Object.assign(o, {estado: 'cola', mensaje: `Esperando turno en ${n}`}); anotar(o, 'Mandada a enviar');
+    paso(1500, () => Object.assign(o, {estado: 'enviando', mensaje: `Llenando ${n}…`}));
+    paso(6000, () => Object.assign(o, {estado: 'esperando', mensaje: `Demostración: aquí se vería la ventana de ${n} ya llena. Revísala y da el clic final.`,
+      faltan: o.datos.portal === 'toolcommerce' ? [] : o.datos.partes.map(p => `Pieza ${p.numero} (${p.cantidad})`)}));
+  }
+  const ACCION = {
+    enviar,
+    cancelar: o => Object.assign(o, {estado: 'revisar', mensaje: 'La detuviste. No se mandó nada.', faltan: []}),
+    noenviada: o => Object.assign(o, {estado: 'revisar', mensaje: ''}),
+    numero(o, j) { Object.assign(o, {estado: 'enviada', folio_portal: j.numero || o.folio_portal, monto: j.monto ?? o.monto, enviada: dia(0), anotado: 0, mensaje: '', faltan: []}); anotar(o, `Número ${o.folio_portal} escrito a mano`); },
+    anotado: o => { o.anotado = 1; },
+    estado(o, j) { o.estado = j.estado; o.datos.motivo = j.motivo; anotar(o, `Marcada como ${j.estado}`); },
+    corregir: o => Object.assign(o, {estado: 'revisar', mensaje: `Rechazada: ${o.datos.motivo}`, folio_portal: '', monto: null}),
+    releer: o => { o.mensaje = ''; },
+    regresar(o, j) { if (!j.nota?.trim()) throw new Falla('Escribe qué le falta, para que el técnico lo sepa.'); o.estado = 'taller'; o.mensaje = ''; o.datos.nota = j.nota; anotar(o, `Regresada al técnico: ${j.nota}`); },
+    reparada(o, {borrador, ...j}) {
+      Object.assign(o.datos, j, {capturada: true}); o.datos.partes = o.datos.partes.filter(p => p.numero || p.descripcion);
+      if (borrador) return;
+      if (!o.datos.partes.length) throw new Falla('Falta agregar las piezas que cambiaste.');
+      delete o.datos.nota; o.datos.codigo_falla ||= o.datos.partes[0].descripcion.toUpperCase(); o.datos.solucion ||= `Se cambió: ${o.datos.partes.map(p => p.descripcion.toLowerCase()).join(', ')}.`;
+      if (o.datos.portal !== 'toolcommerce') o.datos.fecha_entrega ||= o.datos.fecha_reparacion;
+      o.estado = 'revisar'; anotar(o, 'Reparación capturada');
+    },
+  };
+  const folio = () => String(Math.max(...ordenes.map(o => +o.datos.folio || 0)) + 1);
+  const ajustes = {valores: {direccion: 'Calle de ejemplo 100', colonia: 'Colonia de ejemplo', ciudad: 'Juárez', region: 'Chihuahua', cp: '00000', pais: 'Mexico', telefono: '', correo: '', carpeta_escaner: 'C:\\Garantias\\datos\\escaner',
+    usuario_toolcommerce: '', usuario_bosch: '', usuario_siisa: '', auto_toolcommerce: '0', direccion_remota: '', cf_equipo: '', cf_aud: ''}, guardados: {}, clientes: [{codigo: 'EJ1', nombre: 'Tienda Ejemplo', empresa: 'Empresa Ejemplo', rfc: 'XAXX010101000'}]};
+  const gente = [{id: 1, usuario: 'ale', nombre: 'Ale', rol: 'admin', activo: 1}, {id: 2, usuario: 'beto', nombre: 'Beto', rol: 'tecnico', activo: 1}, {id: 3, usuario: 'caro', nombre: 'Caro', rol: 'garantias', activo: 1}];
+
+  function responder(ruta, metodo, j) {
+    const [, , que, id, accion] = ruta.split('/'), o = ordenes.find(x => x.id === +id);
+    if (que === 'yo') return {usuario: {id: 1, nombre: NOMBRES[rol], rol, temporal: 0}, local: true, sin_usuarios: false};
+    if (que === 'ordenes') return {ordenes: ordenes.filter(x => rol !== 'tecnico' || x.estado === 'taller').map(x => ver(x)), ia: true};
+    if (que === 'folio') return {folio: folio()};
+    if (que === 'piezas') return ordenes.filter(x => x !== o && x.datos.modelo === o?.datos.modelo).flatMap(x => x.datos.partes);
+    if (que === 'enviar-listas') { const l = ordenes.filter(x => x.estado === 'revisar' && !evaluar(x).flat().length); l.forEach(enviar); return {enviadas: l.length}; }
+    if (que === 'ajustes') { if (metodo === 'PUT') { Object.assign(ajustes.valores, j.valores); Object.keys(j.secretos).forEach(k => { ajustes.guardados[k] = true; }); ajustes.clientes = j.clientes.filter(c => c.codigo); } return structuredClone(ajustes); }
+    if (que === 'usuarios') {
+      if (metodo === 'GET') return structuredClone(gente);
+      if (metodo === 'POST') { gente.push({id: ++serie, activo: 1, nombre: j.nombre, usuario: j.usuario, rol: j.rol}); return {clave: 'ejem-plo-demo'}; }
+      const u = gente.find(x => x.id === +id); if (j.rol) u.rol = j.rol; if ('activo' in j) u.activo = +j.activo; return {clave: 'ejem-plo-demo'};
+    }
+    if (que === 'subir') {
+      const orden = +j.get('orden');
+      if (orden) { ordenes.find(x => x.id === orden).paginas.push({id: ++serie, tipo: 'comprobante'}); return {id: orden}; }
+      const n = nueva('leyendo', {folio: folio()}, {paginas: hojas()});
+      setTimeout(() => { n.estado = 'revisar'; n.mensaje = 'Demostración: estos datos son inventados, no se leyeron de tu archivo.';
+        Object.assign(n.datos, {marca: 'DeWalt', portal: 'toolcommerce', modelo: 'DWE4010', cliente: 'Hoja Ejemplo', cliente_escrito: 'Hoja Ejemplo', fecha_compra: dia(70), fecha_recepcion: dia(15), fecha_reparacion: dia(1), sugeridos: ['fecha_reparacion'], partes: [pieza('EJEMPLO-05', 'Carbones', 2)], codigo_falla: 'CARBON', falla: 'Pierde fuerza'}); }, 4000);
+      return {id: n.id};
+    }
+    if (que === 'orden' && !id) {
+      if (j.taller && ordenes.some(x => x.datos.folio === j.datos.folio)) throw new Falla(`Ya existe la orden ${j.datos.folio}.`);
+      const n = nueva(j.taller ? 'taller' : 'revisar', {...j.datos, ...(j.taller ? {fecha_recepcion: dia(0)} : {})}); return {id: n.id, folio: n.datos.folio || ''};
+    }
+    if (que === 'orden' && o) {
+      if (metodo === 'DELETE') { ordenes.splice(ordenes.indexOf(o), 1); return {ok: true}; }
+      if (metodo === 'PUT') { Object.assign(o.datos, j); if ('marca' in j && !('portal' in j)) o.datos.portal = portalDe(j.marca); }
+      if (accion) { ACCION[accion](o, j || {}); return {ok: true}; }
+      return ver(o, true);
+    }
+    if (que === 'pagina') { const p = ordenes.flatMap(x => x.paginas).find(x => x.id === +id); if (p) p.tipo = j.tipo; }
+    return {ok: true};
+  }
+  window.fetch = async (ruta, op = {}) => {
+    if (ruta === '/web/guia.html') return new Response(document.querySelector('#guia-demo').innerHTML);
+    const dar = (x, status = 200) => new Response(JSON.stringify(x), {status});
+    try { return dar(responder(ruta, op.method || 'GET', typeof op.body === 'string' ? JSON.parse(op.body) : op.body)); }
+    catch (e) { return dar({error: e.message}, e.codigo || 500); }
+  };
+  window.hojaDemo = p => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720"><rect width="600" height="720" fill="white"/><g font-family="sans-serif" fill="#12324f"><text x="50" y="80" font-size="26">${p.tipo === 'orden' ? 'ORDEN DE TRABAJO' : 'TICKET DE COMPRA'}</text><text x="50" y="125" font-size="20" fill="#c3271b">Hoja de ejemplo</text>${[200, 260, 320, 380, 440].map(y => `<path d="M50 ${y}H550" stroke="#b9cbda" stroke-width="2"/>`).join('')}</g></svg>`);
+  document.querySelector('#rol-demo').onchange = e => { rol = e.target.value; location.hash = ''; iniciar(); };
+})();
+</script>
+<script>'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const vista = $('#vista'), dialogo = $('#dialogo'), selector = $('#archivos');
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const PORTAL = {toolcommerce: 'Tool Commerce', bosch: 'Bosch', siisa: 'SIISA', ninguno: 'Sin portal'};
+const SITIO = {toolcommerce: 'https://www.toolcommerce.com/', bosch: 'https://la.bas-soft.com/bass/asc/app/home', siisa: 'https://siisa-pedidos.com.mx/garantias/'};
+const dinero = n => n == null ? '' : n.toLocaleString('es-MX', {style: 'currency', currency: 'MXN'});
+const fecha = f => f ? f.slice(0, 10).split('-').reverse().join('/') : '';
+let yo = null, lista = null, ultima = '', actual = null, subirA = null, sucio = false;
+
+async function api(ruta, metodo = 'GET', cuerpo) {
+  const op = {method: metodo, headers: {'X-Garantias': '1'}};
+  if (cuerpo instanceof FormData) op.body = cuerpo;
+  else if (cuerpo) { op.body = JSON.stringify(cuerpo); op.headers['Content-Type'] = 'application/json'; }
+  let r;
+  try { r = await fetch(ruta, op); }
+  catch { throw Error('El programa está cerrado. Ábrelo otra vez desde el escritorio.'); }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && yo?.usuario) iniciar();
+  if (!r.ok) throw Error(j.error || 'Algo falló. Intenta de nuevo.');
+  return j;
+}
+let reloj;
+function avisar(texto, malo) {
+  const a = $('#aviso'); a.textContent = texto; a.className = 'ver' + (malo ? ' malo' : '');
+  clearTimeout(reloj); reloj = setTimeout(() => a.className = '', malo ? 8000 : 4000);
+}
+const intenta = async f => { try { return await f(); } catch (e) { avisar(e.message, true); } };
+
+function preguntar(html, aceptar, clase = 'fuerte', cancelar = true) {
+  return new Promise(ok => {
+    dialogo.innerHTML = `<form method="dialog">${html}<div class="botones">${cancelar ? '<button value="no" formnovalidate>Cancelar</button>' : ''}<button class="${clase}" value="si">${aceptar}</button></div></form>`;
+    dialogo.returnValue = 'no';
+    dialogo.onclose = () => ok(dialogo.returnValue === 'si' ? Object.fromEntries(new FormData($('form', dialogo))) : null);
+    dialogo.showModal();
+    $('input,select,textarea,button[value=si]', dialogo)?.focus();
+  });
+}
+
+// ---------- navegación ----------
+const PUEDE = {tecnico: ['taller', 'reparar', 'guia'], garantias: ['garantias', 'revisar', 'taller', 'reparar', 'registro', 'guia'],
+  admin: ['garantias', 'revisar', 'taller', 'reparar', 'registro', 'guia', 'ajustes']};
+const PERMISO = {tecnico: 'Técnico: registra y captura', garantias: 'Garantías: revisa y envía', admin: 'Administrador: todo'};
+const ruta = () => {
+  const p = location.hash.slice(1).split('/'), puede = PUEDE[yo?.usuario?.rol] || [];
+  return puede.includes(p[0]) ? p : [puede[0]];
+};
+async function iniciar() {
+  yo = await api('/api/yo').catch(e => { vista.innerHTML = `<p class="franja rojo">${esc(e.message)}</p>`; return null; });
+  if (!yo) return;
+  const u = yo.usuario, dentro = u && !u.temporal;
+  $$('nav a').forEach(a => a.hidden = !dentro || !PUEDE[u.rol].includes(a.hash.slice(1)));
+  $('#yo').hidden = !u; $('#yo span').textContent = u?.nombre || ''; $('#miclave').hidden = !dentro;
+  if (dialogo.open) dialogo.close('no');
+  if (dentro) return mostrar();
+  lista = null; actual = null; ultima = ''; vista.classList.remove('ancha');
+  const clave = (n, t, a) => `<label>${t}<input type="password" name="${n}" autocomplete="${a}" required></label>`;
+  const usuario = '<label>Usuario<input name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>';
+  const hoja = (id, titulo, nota, campos, boton) => `<form id="${id}" class="bloque entrada"><h1>${titulo}</h1>${nota ? `<p>${nota}</p>` : ''}${campos}<button class="fuerte grande">${boton}</button></form>`;
+  vista.innerHTML = u ? hoja('cambioclave', 'Elige tu contraseña', 'La que te dieron es temporal. La nueva lleva al menos 10 caracteres y puede ser una frase corta.',
+      clave('actual', 'Contraseña temporal', 'current-password') + clave('nueva', 'Contraseña nueva', 'new-password'), 'Guardar y entrar')
+    : !yo.sin_usuarios ? hoja('entrar', 'Entrar', '', usuario + clave('clave', 'Contraseña', 'current-password'), 'Entrar')
+    : yo.local ? hoja('primero', 'Crea el administrador', 'Esta persona dará de alta a los empleados y llenará los Ajustes. La contraseña lleva al menos 10 caracteres.',
+      '<label>Nombre<input name="nombre" autocomplete="name" required></label>' + usuario + clave('clave', 'Contraseña', 'new-password'), 'Crear y entrar')
+    : '<p class="franja">Falta crear el administrador en la computadora del taller.</p>';
+  $('input', vista)?.focus();
+}
+const ENTRADAS = {entrar: '/api/entrar', primero: '/api/primer-usuario', cambioclave: '/api/mi-clave'};
+$('#salir').onclick = () => intenta(async () => { await cadena; await api('/api/salir', 'POST', {}); location.hash = ''; location.reload(); });
+$('#miclave').onclick = () => intenta(async () => {
+  const d = await preguntar('<h2>Cambiar mi contraseña</h2><label>Contraseña actual<input type="password" name="actual" autocomplete="current-password" required></label><label>Contraseña nueva, de 10 caracteres o más<input type="password" name="nueva" autocomplete="new-password" minlength="10" required></label>', 'Cambiar');
+  if (d) { await api('/api/mi-clave', 'POST', d); avisar('Contraseña cambiada. Se cerraron tus otras sesiones.'); }
+});
+async function mostrar() {
+  if (!yo?.usuario || yo.usuario.temporal) return;
+  const [r, id] = ruta();
+  $$('nav a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + ({revisar: 'garantias', reparar: 'taller'}[r] || r || 'garantias')));
+  vista.classList.toggle('ancha', r === 'revisar');
+  actual = null; ultima = '';
+  if (r === 'revisar') return intenta(() => abrirRevision(+id));
+  if (r === 'reparar') return intenta(() => abrirReparacion(+id));
+  if (r === 'ajustes') return intenta(verAjustes);
+  if (r === 'guia') return intenta(async () => { vista.innerHTML = await (await fetch('/web/guia.html')).text(); });
+  await refrescar();
+}
+addEventListener('hashchange', () => { scrollTo(0, 0); mostrar(); });
+
+async function refrescar() {
+  if (!yo?.usuario || yo.usuario.temporal) return;
+  const [r] = ruta();
+  if (['revisar', 'reparar', 'ajustes', 'guia'].includes(r)) return;
+  const escribiendo = vista.contains(document.activeElement) && document.activeElement.matches('input,select,textarea');
+  if (ultima && (escribiendo || dialogo.open)) return;
+  try { lista = await api('/api/ordenes'); }
+  catch (e) { if (!ultima) vista.innerHTML = `<p class="franja rojo">${esc(e.message)}</p>`; ultima = ''; return; }
+  if (r !== ruta()[0]) return;
+  const firma = JSON.stringify(lista);
+  if (firma === ultima) return;
+  ultima = firma;
+  if (r === 'taller') verTaller(); else if (r === 'registro') verRegistro(); else verGarantias();
+}
+setInterval(refrescar, 2000);
+
+// ---------- garantías ----------
+const que = o => [o.marca, o.modelo].filter(Boolean).join(' ') || o.herramienta || 'Orden nueva';
+const talon = o => `<div class="talon">Orden<b>${esc(o.folio || '?')}</b></div>`;
+function tarjeta(o, medio, hacer, detalle = '', clase = '') {
+  return `<li class="hoja ${clase}">${talon(o)}<div class="que"><span class="titulo">${esc(que(o))}</span>${o.cliente ? `<span>${esc(o.cliente)}</span>` : ''}${medio}</div>
+    <div class="hacer">${hacer}</div>${detalle ? `<div class="detalle">${detalle}</div>` : ''}</li>`;
+}
+const grupo = (titulo, cuales, pinta, extra = '') => cuales.length
+  ? `<section><div class="cabeza"><h2>${titulo}</h2>${extra}</div><ul class="hojas">${cuales.map(pinta).join('')}</ul></section>` : '';
+
+function verGarantias() {
+  const de = (...e) => lista.ordenes.filter(o => e.includes(o.estado));
+  const revisar = de('revisar'), listas = revisar.filter(o => !o.bloqueos.length && !o.avisos.length);
+  const anotar = de('enviada').filter(o => !o.anotado);
+  vista.innerHTML = `<h1>Garantías</h1>
+  ${!lista.ia ? `<div class="linea"><p style="flex:1 1 20rem">Las órdenes llegan aquí cuando el técnico termina de capturarlas en <a href="#taller">Taller</a>. Agrega la factura o ticket al revisar cada una.</p><button data-a="mano">Escribir una a mano</button></div>` : `<div class="soltar" id="soltar" style="margin-top:1rem"><h2>Suelta aquí las hojas escaneadas</h2>
+    <p>La orden de trabajo con su factura o ticket. Puedes soltar varias garantías juntas: yo las separo.</p>
+    <button class="fuerte grande" data-a="elegir">Elegir archivos</button><button class="liso" data-a="mano">Escribir una a mano</button></div>`}
+  ${grupo('Te toca a ti', de('esperando', 'verificar'), pideAyuda)}
+  ${grupo('Por revisar', revisar, o => tarjeta(o,
+    o.bloqueos.length ? `<span class="mal">${esc(o.mensaje || o.bloqueos[0].texto)}</span>`
+    : o.avisos.length ? `<span class="ojo">${o.avisos.length === 1 ? 'Confirma un dato' : `Confirma ${o.avisos.length} datos`}</span>`
+    : '<span class="ok">Lista para enviar</span>',
+    `<button data-a="abrir" data-id="${o.id}">Revisar</button>`),
+    listas.length > 1 && yo.local ? `<button class="fuerte" data-a="todas">Enviar las ${listas.length} que están listas</button>` : '')}
+  ${grupo('En camino', de('leyendo', 'cola', 'enviando'), o => tarjeta(o,
+    `<span class="${o.estado === 'cola' ? '' : 'trabaja'}">${esc(o.estado === 'leyendo' ? 'Leyendo la hoja…' : o.mensaje)}</span>`,
+    o.estado === 'leyendo' ? '' : `<button data-a="cancelar" data-id="${o.id}">Detener</button>`))}
+  ${grupo('Anota estos números en la hoja', anotar, o => tarjeta(o,
+    `<span class="numero">${esc(o.folio_portal)}</span><span>${o.monto == null ? '' : `Monto estimado: <b>${dinero(o.monto)}</b>`}</span>`,
+    `<button data-a="anotado" data-id="${o.id}">Ya lo anoté</button>`))}`;
+}
+function pideAyuda(o) {
+  if (o.estado === 'verificar') return tarjeta(o, `<span class="ojo">${esc(o.mensaje)}</span>`,
+    `<a class="boton" href="${SITIO[o.portal] || '#'}" target="_blank" rel="noopener">Abrir portal</a><button class="fuerte" data-a="numero" data-id="${o.id}">Sí se envió</button><button data-a="noenviada" data-id="${o.id}">No se envió</button>`, '', 'toca');
+  const f = o.faltan.length ? `<h3>Esto no lo pude llenar. Escríbelo en la ventana del portal:</h3><ul>${o.faltan.map(x => `<li><b>${esc(x)}</b></li>`).join('')}</ul>` : '';
+  return tarjeta(o, `<span class="ojo">${esc(o.mensaje)}</span>`,
+    `<button class="fuerte" data-a="numero" data-id="${o.id}">${o.folio_portal ? 'Ya terminé' : 'Ya tengo el número'}</button><button data-a="cancelar" data-id="${o.id}">Detener</button>`, f, 'toca');
+}
+
+async function subir(archivos, orden) {
+  if (!archivos.length) return;
+  const f = new FormData();
+  for (const a of archivos) f.append('archivos', a);
+  if (orden) f.append('orden', orden);
+  avisar('Recibiendo las hojas…');
+  await intenta(async () => {
+    await api('/api/subir', 'POST', f);
+    avisar(orden ? 'Hoja agregada' : 'Hojas recibidas');
+    if (orden) await abrirRevision(orden); else await refrescar();
+  });
+}
+selector.onchange = () => { subir([...selector.files], subirA); selector.value = ''; };
+addEventListener('dragover', e => { e.preventDefault(); $('#soltar')?.classList.add('encima'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) $('#soltar')?.classList.remove('encima'); });
+addEventListener('drop', e => {
+  e.preventDefault(); $('#soltar')?.classList.remove('encima');
+  if (!PUEDE[yo?.usuario?.rol]?.includes('garantias') || yo.usuario.temporal) return;
+  const [r, id] = ruta();
+  if (r === 'revisar') subir([...e.dataTransfer.files], +id);
+  else { if (r && r !== 'garantias') location.hash = '#garantias'; subir([...e.dataTransfer.files]); }
+});
+
+// ---------- revisión ----------
+const CAMPOS = {
+  'Orden y cliente': [['folio', 'Folio de la orden'], ['telefono', 'Teléfono del cliente'], ['cliente_escrito', 'Cliente en la hoja'], ['cliente', 'Nombre para el portal']],
+  'Herramienta': [['marca', 'Marca'], ['portal', 'Portal', PORTAL], ['modelo', 'Modelo'], ['tipo', 'Tipo (1 a 13)', null, 'toolcommerce'],
+    ['codigo_producto', 'Código del producto', null, 'bosch'], ['numero_serie', 'Número de serie (vacío si no se lee)'], ['codigo_fecha', 'Código de fecha', null, 'toolcommerce']],
+  'Fechas': [['fecha_compra', 'Compra (factura o ticket)', 'date'], ['fecha_recepcion', 'Llegó al taller', 'date'], ['fecha_reparacion', 'Reparación', 'date'], ['fecha_entrega', 'Entrega', 'date', 'bosch siisa'], ['numero_factura', 'Número de factura o ticket', null, 'bosch']],
+  'Reparación': [['codigo_falla', 'Código de falla', null, 'toolcommerce bosch'], ['horas', 'Horas de trabajo', 'number', 'siisa'], ['medio_envio', 'Medio de envío de refacciones', null, 'siisa'],
+    ['falla', 'Qué falló', 'area', 'siisa'], ['solucion', 'Qué se le hizo', 'area', 'siisa']],
+  'Encuesta: lo que contestó el cliente': [['encuesta_calidad', '¿Qué tan satisfecho está con la reparación?', ['Insatisfecho', 'Satisfecho', 'Muy satisfecho'], 'siisa'],
+    ['encuesta_atencion', '¿Cómo califica la atención?', ['Mala', 'Regular', 'Buena'], 'siisa'], ['encuesta_seguimiento', '¿Le dieron seguimiento?', ['Sí', 'No'], 'siisa']],
+};
+function campo([c, texto, tipo, solo]) {
+  const at = `data-c="${c}"`, op = tipo && typeof tipo === 'object';
+  const ent = op ? `<select ${at}><option value="">Elige…</option>${(Array.isArray(tipo) ? tipo.map(x => [x, x]) : Object.entries(tipo)).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`
+    : tipo === 'area' ? `<textarea ${at}></textarea>` : `<input ${at} type="${tipo || 'text'}" autocomplete="off">`;
+  return `<label class="${tipo === 'area' ? 'todo' : ''}" data-campo="${c}" ${solo ? `data-solo="${solo}"` : ''}>${texto}${ent}</label>`;
+}
+async function abrirRevision(id) {
+  const o = await api('/api/orden/' + id);
+  if (!['revisar', 'taller'].includes(o.estado)) { location.hash = '#garantias'; return; }
+  actual = o; sucio = false;
+  vista.innerHTML = `<div class="cabeza"><h1>Revisa la orden <span id="folio" style="color:var(--folio)"></span></h1><button data-a="volver">Volver</button></div>
+  <div id="pendientes"></div>
+  <div class="revision"><div class="visor">${o.paginas.map(p => `<figure><img src="${hojaDemo(p)}" alt="${p.tipo === 'orden' ? 'Orden de trabajo' : 'Factura o ticket'} escaneada">
+      <figcaption>${p.tipo === 'orden' ? 'Orden de trabajo' : 'Factura o ticket'}<button data-a="tipo" data-id="${p.id}" data-t="${p.tipo === 'orden' ? 'comprobante' : 'orden'}">Es ${p.tipo === 'orden' ? 'la factura o ticket' : 'la orden de trabajo'}</button></figcaption></figure>`).join('') || '<p style="padding:1rem">Esta orden no tiene hojas escaneadas.</p>'}
+      <button data-a="agregar">Agregar factura o ticket</button>${o.paginas.length && lista?.ia ? '<button data-a="releer">Volver a leer las hojas</button>' : ''}</div>
+    <div>${Object.entries(CAMPOS).map(([t, cs]) => `${t === 'Reparación' ? '<fieldset data-campo="partes"><legend>Piezas cambiadas</legend><div class="todo partes" id="partes"></div><div class="todo linea"><button data-a="pieza">Agregar pieza</button><a class="boton" href="https://www.toolservicenet.com/" target="_blank" rel="noopener">Buscar número por modelo</a></div></fieldset>' : ''}<fieldset><legend>${t}</legend>${cs.map(campo).join('')}</fieldset>`).join('')}
+    <div class="pie"><button class="fuerte grande" data-a="enviar" data-id="${id}"></button><button data-a="numero" data-id="${id}">Ya la metí yo</button><button data-a="regresar" data-id="${id}">Regresar al técnico</button><button class="liso peligro" data-a="borrar" data-id="${id}">Borrar</button></div>
+    <details><summary>Quién ha trabajado en esta orden</summary><ul>${o.historia.map(h => `<li>${fecha(h.cuando)} ${esc(h.cuando.slice(11, 16))}: ${esc(h.texto)}</li>`).join('')}</ul></details></div></div>`;
+  pintarPartes(); pintar();
+}
+function pintarPartes() {
+  $('#partes').innerHTML = htmlPartes(actual.datos.partes || [], 'quitar');
+}
+const htmlPartes = (partes, quitar, x = '') => partes.map((p, i) => `<div class="parte" data-i="${i}"><input data-p="numero" aria-label="Número de parte" placeholder="Número de parte" value="${esc(p.numero)}" ${x}><input data-p="descripcion" aria-label="Nombre de la pieza" placeholder="Nombre de la pieza" value="${esc(p.descripcion)}" ${x && 'required'}><input data-p="cantidad" type="number" min="1" aria-label="Cantidad" value="${esc(p.cantidad || 1)}"><button type="button" data-a="${quitar}" data-i="${i}" aria-label="Quitar pieza ${i + 1}">Quitar</button></div>`).join('');
+const leerPartes = () => $$('.parte').map(f => ({numero: $('[data-p=numero]', f).value.trim(), descripcion: $('[data-p=descripcion]', f).value.trim(), cantidad: Math.max(1, +$('[data-p=cantidad]', f).value || 1)}));
+function pintar() {
+  const o = actual, d = o.datos;
+  $('#folio').textContent = d.folio || '';
+  $$('[data-c]').forEach(e => { if (e !== document.activeElement) e.value = d[e.dataset.c] ?? ''; });
+  $$('[data-solo]').forEach(e => e.hidden = !e.dataset.solo.split(' ').includes(d.portal));
+  $$('fieldset').forEach(f => { const l = $$('label', f); f.hidden = l.length > 0 && l.every(x => x.hidden); });
+  const en = (l, c) => l.some(x => x.campo === c);
+  $$('[data-campo]').forEach(e => { const c = e.dataset.campo; e.classList.toggle('falta', en(o.bloqueos, c)); e.classList.toggle('duda', !en(o.bloqueos, c) && en(o.avisos, c)); });
+  const linea = (x, ok) => `<li><button class="ir" data-a="ir" data-c="${x.campo}">${esc(x.texto)}</button>${ok ? `<button data-a="bien" data-c="${x.campo}">Está bien</button>` : ''}</li>`;
+  const conf = x => [...(d.dudas || []), ...(d.sugeridos || [])].includes(x.campo);
+  $('#pendientes').innerHTML = (o.mensaje ? `<p class="franja" style="margin-bottom:.7rem">${esc(o.mensaje)}</p>` : '')
+    + (o.bloqueos.length ? `<div class="franja rojo"><h3>Falta esto para poder enviarla</h3><ul>${o.bloqueos.map(x => linea(x)).join('')}</ul></div>` : '')
+    + (o.avisos.length ? `<div class="franja" style="margin-top:.7rem"><h3>Compara con la hoja</h3><ul>${o.avisos.map(x => linea(x, conf(x))).join('')}</ul></div>` : '')
+    + (!o.bloqueos.length && !o.avisos.length ? '<p class="franja bien">Todo completo. Ya la puedes enviar.</p>' : '');
+  const b = $('.pie .fuerte'); b.disabled = o.bloqueos.length > 0 || !yo.local;
+  b.textContent = d.portal && d.portal !== 'ninguno' ? `Enviar a ${PORTAL[d.portal]}` : 'Enviar';
+  if (!yo.local) b.textContent = 'Se envía desde la computadora del taller';
+}
+let cadena = Promise.resolve();
+function guardar(cambios) {
+  const id = actual.id;
+  return cadena = cadena.then(() => intenta(async () => {
+    const o = await api('/api/orden/' + id, 'PUT', cambios);
+    if (actual?.id === id) { actual = o; pintar(); }
+  }));
+}
+const confirmado = c => ({dudas: (actual.datos.dudas || []).filter(x => x !== c), sugeridos: (actual.datos.sugeridos || []).filter(x => x !== c)});
+vista.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.c && actual) guardar({[t.dataset.c]: t.value.trim(), ...confirmado(t.dataset.c)});
+  if (t.dataset.p && actual) guardarPartes();
+  if (t.dataset.estado) cambiarEstado(+t.dataset.estado, t.value);
+  if (t.form?.id === 'reparo') { if (t.name === 'fecha_reparacion') t.dataset.puesta = 1; guardarCaptura(true); }
+  if (t.dataset.permiso) intenta(async () => { await api('/api/usuarios/' + t.dataset.permiso, 'PUT', {rol: t.value}); avisar('Permiso cambiado'); });
+  if (t.id === 'mes') { mes = t.value; verRegistro(); }
+});
+function guardarPartes(extra) {
+  const partes = leerPartes();
+  if (extra) extra(partes);
+  actual.datos.partes = partes;
+  const {dudas} = confirmado('partes');
+  return guardar({partes, dudas});
+}
+
+// ---------- taller ----------
+async function verTaller() {
+  const en = lista.ordenes.filter(o => o.estado === 'taller').sort((a, b) => !!b.nota - !!a.nota || (b.dias ?? 0) - (a.dias ?? 0));
+  const {folio} = await api('/api/folio');
+  vista.innerHTML = `<h1>Taller</h1><section><form class="bloque" id="llego"><h2>Llegó una herramienta</h2><div class="formulario">
+    <label>Folio<input name="folio" value="${esc(folio)}" required></label><label>Herramienta<input name="herramienta" placeholder="Taladro, pulidor…"></label>
+    <label>Marca<input name="marca" required></label><label>Modelo<input name="modelo"></label><label>Cliente<input name="cliente_escrito" required></label><label>Teléfono<input name="telefono" inputmode="tel"></label>
+    <label>Fecha de compra (ticket)<input name="fecha_compra" type="date" max="${hoy()}"></label><label>Número de factura o ticket<input name="numero_factura"></label>
+    <button class="fuerte">Registrar</button></div></form></section>
+    ${grupo('Esperando reparación', en, o => tarjeta(o,
+      `<span class="${o.dias > 30 ? 'mal' : o.dias >= 20 ? 'ojo' : ''}">${o.dias == null ? '' : o.dias > 30 ? `Lleva ${o.dias} días. Ya pasó el mes.` : o.dias >= 20 ? `Lleva ${o.dias} días. Quedan ${30 - o.dias}.` : o.dias ? `Lleva ${o.dias} ${o.dias === 1 ? 'día' : 'días'}` : 'Llegó hoy'}</span>${o.nota ? `<span class="ojo">Te la regresaron: ${esc(o.nota)}</span>` : o.capturada ? '<span class="ojo">Captura sin terminar</span>' : ''}`,
+      `<button data-a="reparar" data-id="${o.id}">${o.nota ? 'Corregir' : o.capturada ? 'Seguir captura' : 'Capturar reparación'}</button>${yo.usuario.rol === 'tecnico' ? '' : `<button class="liso peligro" data-a="borrar" data-id="${o.id}">Borrar</button>`}`))
+      || '<section><p class="nota">No hay herramientas esperando. Registra cada una cuando llegue y aquí verás cuántos días lleva.</p></section>'}`;
+}
+// ---------- captura del técnico ----------
+const hoy = () => new Date().toLocaleDateString('en-CA');
+const FALLAS = ['No enciende', 'Se apaga sola', 'Saca chispas', 'Huele a quemado', 'Hace ruido', 'Pierde fuerza', 'Cable dañado'];
+const PIEZAS = ['Carbones', 'Portacarbones', 'Armadura', 'Campo', 'Interruptor', 'Tarjeta electrónica', 'Cable'];
+const partirFalla = t => t.split(',').map(x => x.trim()).filter(Boolean);
+async function abrirReparacion(id) {
+  const [o, usadas] = await Promise.all([api('/api/orden/' + id), api('/api/piezas/' + id)]);
+  if (o.estado !== 'taller') { location.hash = '#taller'; return; }
+  const d = o.datos, t = (k, n, x = '') => `<label>${n}<input name="${k}" value="${esc(d[k])}" autocomplete="off" ${x}></label>`;
+  const botones = (a, l) => `<div class="fichas">${l.map(x => `<button type="button" data-a="${a}" data-v="${x}">${x}</button>`).join('')}</div>`;
+  vista.innerHTML = `<div class="cabeza"><h1>Reparación de la orden <span style="color:var(--folio)">${esc(d.folio)}</span></h1><a class="boton" href="#taller">Volver</a></div>
+  <p class="resumen">${esc([d.herramienta, d.marca].filter(Boolean).join(' '))}${d.cliente_escrito ? `, de ${esc(d.cliente_escrito)}` : ''}.${d.fecha_recepcion ? ` Llegó el ${fecha(d.fecha_recepcion)}.` : ''} Lo que escribes se guarda solo.</p>
+  ${d.nota ? `<div class="franja" style="margin-top:1rem"><h3>Te la regresaron por esto</h3><p>${esc(d.nota)}</p></div>` : ''}
+  <form id="reparo" data-id="${id}" class="captura">
+    <section class="bloque"><h2>Datos de la placa</h2><div class="formulario">${t('modelo', 'Modelo', 'required')}${t('numero_serie', 'Número de serie (vacío si no se lee)')}
+      ${d.portal === 'toolcommerce' ? t('tipo', 'Tipo (1 a 13)', 'inputmode="numeric"') + t('codigo_fecha', 'Código de fecha') : d.portal === 'bosch' ? t('codigo_producto', 'Código del producto') : ''}</div></section>
+    <section class="bloque"><h2>¿Qué falló?</h2>${botones('falla', FALLAS)}<label>Descripción de la falla<textarea name="falla" required>${esc(d.falla)}</textarea></label></section>
+    <section class="bloque"><h2>¿Qué piezas cambiaste?</h2>${botones('cambie', PIEZAS)}<div class="partes" id="partes"></div>
+      <div class="linea"><button type="button" data-a="cambie" data-v="">Otra pieza</button><a class="boton" href="https://www.toolservicenet.com/" target="_blank" rel="noopener">Buscar número por modelo</a></div>
+      <datalist id="usadas">${usadas.map(p => `<option value="${esc(p.numero)}">${esc(p.descripcion)}</option>`).join('')}</datalist></section>
+    <section class="bloque"><h2>¿Cuándo la reparaste?</h2><label class="corta">Fecha de reparación<input name="fecha_reparacion" type="date" required min="${esc(d.fecha_recepcion)}" max="${hoy()}" value="${esc(d.fecha_reparacion) || hoy()}" ${d.fecha_reparacion ? 'data-puesta="1"' : ''}></label></section>
+    <div class="pie"><button type="button" class="fuerte grande" data-a="terminar">Terminar captura</button></div></form>`;
+  pintarCaptura(d.partes || []); marcarFallas();
+}
+const pintarCaptura = partes => { $('#partes').innerHTML = htmlPartes(partes, 'quitarcambio', 'list="usadas" required') || '<p class="nota">Toca cada pieza que cambiaste y escribe su número de parte.</p>'; };
+function marcarFallas() {
+  const puestas = partirFalla($('#reparo [name=falla]').value);
+  $$('[data-a=falla]').forEach(b => b.setAttribute('aria-pressed', puestas.includes(b.dataset.v)));
+}
+vista.addEventListener('input', e => { if (e.target.name === 'falla') marcarFallas(); });
+function guardarCaptura(borrador) {
+  const f = $('#reparo'), d = {...Object.fromEntries(new FormData(f)), partes: leerPartes(), borrador};
+  if (borrador && !$('[name=fecha_reparacion]', f).dataset.puesta) delete d.fecha_reparacion;
+  const envio = cadena.then(() => api(`/api/orden/${f.dataset.id}/reparada`, 'POST', d));
+  cadena = envio.catch(() => {});
+  return borrador ? intenta(() => envio) : envio;
+}
+vista.addEventListener('submit', e => {
+  e.preventDefault();
+  const entrada = ENTRADAS[e.target.id];
+  if (entrada) intenta(async () => { await api(entrada, 'POST', Object.fromEntries(new FormData(e.target))); await iniciar(); });
+  if (e.target.id === 'llego') intenta(async () => {
+    const r = await api('/api/orden', 'POST', {taller: true, datos: Object.fromEntries(new FormData(e.target))});
+    document.activeElement.blur(); ultima = ''; await refrescar(); avisar(`Registrada con el folio ${r.folio}`);
+  });
+  if (e.target.id === 'ajustes') guardarAjustes(e.target);
+});
+
+// ---------- registro ----------
+let mes = '';
+function verRegistro() {
+  const todas = lista.ordenes.filter(o => ['enviada', 'aprobada', 'rechazada'].includes(o.estado));
+  const meses = [...new Set(todas.map(o => o.enviada.slice(0, 7)))].sort().reverse();
+  const os = todas.filter(o => !mes || o.enviada.startsWith(mes)), n = e => os.filter(o => o.estado === e).length;
+  const viejas = todas.filter(o => o.estado === 'enviada' && Date.now() - new Date(o.enviada) > 30 * 864e5).length;
+  const nombre = m => { const t = new Date(m + '-15').toLocaleDateString('es-MX', {month: 'long', year: 'numeric'}); return t[0].toUpperCase() + t.slice(1); };
+  const suma = e => os.filter(o => !e || o.estado === e).reduce((s, o) => s + (o.monto || 0), 0);
+  vista.innerHTML = `<div class="cabeza"><h1>Registro</h1>${todas.length ? '<button disabled>Descargar Excel (no en la demostración)</button>' : ''}</div>
+  ${!todas.length ? '<p class="nota">Aquí aparecerá cada garantía enviada, con su número, su monto y si ya la aprobaron.</p>' : `
+  <div class="cabeza"><p class="resumen"><b>${os.length}</b> enviadas, <b>${n('aprobada')}</b> aprobadas, <b>${n('enviada')}</b> en revisión y <b>${n('rechazada')}</b> rechazadas. Monto estimado: <b>${dinero(suma())}</b>.</p>
+    <label>Mes<select id="mes"><option value="">Todos</option>${meses.map(m => `<option value="${m}" ${m === mes ? 'selected' : ''}>${nombre(m)}</option>`).join('')}</select></label></div>
+  ${viejas ? `<p class="franja" style="margin-bottom:1rem">${viejas === 1 ? 'Una garantía lleva' : `${viejas} garantías llevan`} más de un mes en revisión. Entra al portal, mira qué respondieron y cambia su estado aquí.</p>` : ''}
+  <div class="tabla"><table><thead><tr><th>Orden<th>Número<th>Herramienta<th>Cliente<th>Enviada<th class="d">Monto<th>Estado<th></tr></thead><tbody>${os.map(o => `<tr><td class="f">${esc(o.folio)}</td>
+    <td><a href="${SITIO[o.portal] || '#registro'}" target="_blank" rel="noopener" title="Abrir ${PORTAL[o.portal] || ''}">${esc(o.folio_portal)}</a></td><td>${esc(que(o))}</td><td>${esc(o.cliente)}</td><td>${fecha(o.enviada)}</td><td class="d">${dinero(o.monto)}</td>
+    <td><select data-estado="${o.id}" aria-label="Estado de la orden ${esc(o.folio)}">${[['enviada', 'En revisión'], ['aprobada', 'Aprobada'], ['rechazada', 'Rechazada']].map(([v, t]) => `<option value="${v}" ${v === o.estado ? 'selected' : ''}>${t}</option>`).join('')}</select>${o.motivo ? `<div class="mal">${esc(o.motivo)}</div>` : ''}</td>
+    <td>${o.estado === 'rechazada' ? `<button data-a="corregir" data-id="${o.id}">Corregir y reenviar</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`}`;
+}
+async function cambiarEstado(id, estado) {
+  document.activeElement.blur();
+  let motivo = '';
+  if (estado === 'rechazada') {
+    const r = await preguntar(`<h2>¿Por qué la rechazaron?</h2><label>Motivo<input name="motivo" list="motivos" required><datalist id="motivos"><option>Fecha equivocada<option>Demasiadas piezas para el daño<option>Garantía vencida</datalist></label>`, 'Guardar');
+    if (!r) { ultima = ''; return refrescar(); }
+    motivo = r.motivo;
+  }
+  await intenta(() => api(`/api/orden/${id}/estado`, 'POST', {estado, motivo}));
+  ultima = ''; refrescar();
+}
+
+// ---------- ajustes ----------
+const filaCliente = (c = {}) => `<tr>${['codigo', 'nombre', 'empresa', 'rfc'].map((k, i) => `<td><input data-k="${k}" aria-label="${['Clave', 'Nombre', 'Empresa', 'RFC'][i]}" value="${esc(c[k])}"></td>`).join('')}<td><button type="button" data-a="quitarcliente">Quitar</button></td></tr>`;
+async function verAjustes() {
+  const [{valores: v, guardados: g, clientes}, empleados] = await Promise.all([api('/api/ajustes'), api('/api/usuarios')]);
+  const t = (k, n, x = '') => `<label>${n}<input name="${k}" value="${esc(v[k])}" autocomplete="off" ${x}></label>`;
+  const s = (k, n) => `<label>${n}<input type="password" data-s="${k}" autocomplete="new-password" placeholder="${g[k] ? 'Guardada. Escribe para cambiarla' : 'Sin guardar'}"></label>`;
+  const falta = [...['toolcommerce', 'bosch', 'siisa'].map(p => [v['usuario_' + p] && g['contra_' + p], `Usuario y contraseña de ${PORTAL[p]}`]),
+    [clientes.length, 'La tabla de claves de clientes'], [v.telefono, 'El teléfono del taller'], [v.correo, 'El correo del taller']].filter(([listo]) => !listo);
+  vista.innerHTML = `<h1>Ajustes</h1><p class="nota">Se llenan una sola vez. Las contraseñas se guardan cifradas en esta computadora.</p>
+  ${falta.length ? `<div class="franja" style="margin-top:1rem"><h3>Falta esto para empezar</h3><ul>${falta.map(([, t]) => `<li>${t}</li>`).join('')}</ul></div>` : '<p class="franja bien" style="margin-top:1rem">Todo está configurado.</p>'}<form id="ajustes">
+  <section class="bloque"><h2>Lectura automática de hojas (opcional)</h2><p>Sin esto, el técnico captura cada reparación en Taller, gratis. Si la activas, las hojas escaneadas se leen con Claude, un servicio de Anthropic que se paga por uso. Necesita internet y una clave que se crea en platform.claude.com.</p>${s('clave_ia', 'Clave de lectura')}</section>
+  <section class="bloque"><h2>Accesos a los portales</h2>${Object.entries(PORTAL).filter(([p]) => p !== 'ninguno').map(([p, n]) => `<div class="linea">${t('usuario_' + p, `${n}: usuario`)}${s('contra_' + p, 'Contraseña')}</div>`).join('')}
+    <label class="casilla"><input type="checkbox" name="auto_toolcommerce" ${v.auto_toolcommerce === '1' ? 'checked' : ''}>Enviar solo en Tool Commerce, sin que nadie dé el último clic. Actívalo después de ver que varias salieron bien.</label></section>
+  <section class="bloque"><h2>Claves de clientes</h2><p>Si la hoja dice «Home Depot DNK», la clave es DNK y el nombre es el que va en el portal.</p>
+    <div class="tabla"><table><thead><tr><th>Clave<th>Nombre para el portal<th>Empresa<th>RFC<th></tr></thead><tbody id="clientes">${clientes.map(filaCliente).join('') || filaCliente()}</tbody></table></div><div><button type="button" data-a="cliente">Agregar cliente</button></div></section>
+  <section class="bloque"><h2>Datos del taller</h2><div class="formulario">${t('direccion', 'Dirección')}${t('colonia', 'Colonia')}${t('ciudad', 'Ciudad')}${t('region', 'Estado')}${t('cp', 'Código postal')}${t('pais', 'País, como sale en el portal')}${t('telefono', 'Teléfono')}${t('correo', 'Correo', 'type="email"')}</div></section>
+  <section class="bloque"><h2>Carpeta del escáner</h2><p>Lo que el escáner guarde en esta carpeta entra solo, sin arrastrarlo.</p>${t('carpeta_escaner', 'Carpeta')}</section>
+  <section class="bloque"><h2>Entrar desde otros equipos (opcional)</h2><p>Se entra por Cloudflare, que pide un código por correo antes de mostrar la página. Sigue los pasos de LEEME.md y luego abre Conectar.bat. Vacío: solo se entra desde esta computadora.</p><div class="formulario">${t('direccion_remota', 'Dirección (garantias.miempresa.com)', 'autocapitalize="none"')}${t('cf_equipo', 'Nombre del equipo en Cloudflare', 'autocapitalize="none"')}${t('cf_aud', 'Etiqueta AUD de la aplicación', 'autocapitalize="none"')}</div></section>
+  <div class="pie"><button class="fuerte grande">Guardar ajustes</button></div></form>
+  <section class="bloque"><h2>Empleados</h2><p>Cada quien entra con su propio usuario. Si alguien deja la empresa, quítale el acceso aquí.</p>
+    <div class="tabla"><table><thead><tr><th>Nombre<th>Usuario<th>Permiso<th></tr></thead><tbody>${empleados.map(u => `<tr><td>${esc(u.nombre)}</td><td>${esc(u.usuario)}</td>
+      ${u.id === yo.usuario.id ? `<td>${PERMISO[u.rol]}</td><td>Eres tú</td>` : `<td><select data-permiso="${u.id}" aria-label="Permiso de ${esc(u.nombre)}">${Object.entries(PERMISO).map(([p, n]) => `<option value="${p}" ${p === u.rol ? 'selected' : ''}>${n}</option>`).join('')}</select></td>
+      <td><div class="fichas">${u.activo ? `<button data-a="reiniciar" data-id="${u.id}" data-n="${esc(u.nombre)}">Nueva contraseña</button><button class="peligro" data-a="acceso" data-id="${u.id}" data-n="${esc(u.nombre)}">Quitar acceso</button>` : `<button data-a="acceso" data-id="${u.id}" data-v="1">Devolver acceso</button>`}</div></td>`}</tr>`).join('')}</tbody></table></div>
+    <div><button data-a="empleado">Agregar empleado</button></div></section>`;
+}
+const guardarAjustes = f => intenta(async () => {
+  const valores = Object.fromEntries(new FormData(f)); valores.auto_toolcommerce = f.auto_toolcommerce.checked ? '1' : '0';
+  const secretos = Object.fromEntries($$('[data-s]', f).filter(i => i.value).map(i => [i.dataset.s, i.value]));
+  const clientes = $$('#clientes tr').map(r => Object.fromEntries($$('input', r).map(i => [i.dataset.k, i.value])));
+  await api('/api/ajustes', 'PUT', {valores, secretos, clientes});
+  await verAjustes(); avisar('Ajustes guardados');
+});
+
+// ---------- botones ----------
+const darClave = (nombre, clave) => preguntar(`<h2>Contraseña temporal de ${esc(nombre)}</h2><p class="numero">${esc(clave)}</p><p>Dásela en persona. No se vuelve a mostrar, y al entrar tendrá que cambiarla.</p>`, 'Ya la anoté', 'fuerte', false);
+const ACCIONES = {
+  async empleado() {
+    const d = await preguntar(`<h2>Agregar empleado</h2><label>Nombre<input name="nombre" required></label><label>Usuario, sin espacios ni acentos<input name="usuario" pattern="[A-Za-z0-9._\\-]{3,30}" autocapitalize="none" autocomplete="off" required></label><label>Permiso<select name="rol">${Object.entries(PERMISO).map(([p, n]) => `<option value="${p}">${n}</option>`).join('')}</select></label>`, 'Agregar');
+    if (!d) return;
+    const {clave} = await api('/api/usuarios', 'POST', d); await darClave(d.nombre, clave); await verAjustes();
+  },
+  async reiniciar(b) {
+    if (!await preguntar(`<h2>¿Nueva contraseña para ${esc(b.dataset.n)}?</h2><p>La actual dejará de servir y se cerrarán sus sesiones.</p>`, 'Crear')) return;
+    const {clave} = await api('/api/usuarios/' + b.dataset.id, 'PUT', {reiniciar: true}); await darClave(b.dataset.n, clave);
+  },
+  async acceso(b) {
+    if (!b.dataset.v && !await preguntar(`<h2>¿Quitar el acceso a ${esc(b.dataset.n)}?</h2><p>Se cierran sus sesiones de inmediato. Lo que hizo queda en el historial.</p>`, 'Quitar acceso', 'peligro')) return;
+    await api('/api/usuarios/' + b.dataset.id, 'PUT', {activo: !!b.dataset.v}); await verAjustes();
+  },
+  imprimir: () => print(),
+  paso: b => $('#' + b.dataset.p).scrollIntoView({block: 'start'}),
+  elegir() { subirA = null; selector.click(); },
+  agregar() { subirA = actual.id; selector.click(); },
+  async mano() { const {id} = await api('/api/orden', 'POST', {datos: {}}); location.hash = '#revisar/' + id; },
+  reparar: b => { location.hash = '#reparar/' + b.dataset.id; },
+  falla(b) {
+    const t = $('#reparo [name=falla]'), l = partirFalla(t.value), v = b.dataset.v;
+    t.value = (l.includes(v) ? l.filter(x => x !== v) : [...l, v]).join(', '); marcarFallas(); return guardarCaptura(true);
+  },
+  cambie(b) { pintarCaptura([...leerPartes(), {numero: '', descripcion: b.dataset.v, cantidad: 1}]); $(`.parte:last-child [data-p=${b.dataset.v ? 'numero' : 'descripcion'}]`).focus(); return guardarCaptura(true); },
+  quitarcambio(b) { pintarCaptura(leerPartes().filter((_, i) => i !== +b.dataset.i)); return guardarCaptura(true); },
+  async terminar() {
+    const f = $('#reparo');
+    if (f.dataset.lista || !f.reportValidity()) return;
+    document.activeElement.blur();  // guarda antes lo último que se escribió
+    f.dataset.lista = 1;            // un segundo clic no la manda otra vez
+    try { await guardarCaptura(false); } catch (e) { delete f.dataset.lista; throw e; }
+    location.hash = '#taller'; avisar('Captura terminada. Entrega la hoja y el ticket a quien envía las garantías.');
+  },
+  abrir: b => { location.hash = '#revisar/' + b.dataset.id; },
+  volver: () => { location.hash = '#garantias'; },
+  async todas() { const r = await api('/api/enviar-listas', 'POST', {}); avisar(`${r.enviadas} garantías en camino`); await refrescar(); },
+  async enviar(b) {
+    document.activeElement.blur(); await cadena;
+    if (actual.bloqueos.length) return;
+    const n = actual.avisos.length;
+    if (n && !await preguntar(`<h2>${n === 1 ? 'Queda un dato' : `Quedan ${n} datos`} por confirmar</h2><ul>${actual.avisos.map(a => `<li>${esc(a.texto)}</li>`).join('')}</ul><p>¿Ya lo comparaste con la hoja?</p>`, 'Sí, enviar')) return;
+    await api(`/api/orden/${b.dataset.id}/enviar`, 'POST', {}); location.hash = '#garantias'; avisar('En camino');
+  },
+  async numero(b) {
+    const o = lista?.ordenes.find(x => x.id === +b.dataset.id) || {};
+    let d = {};
+    if (!(o.estado === 'esperando' && o.folio_portal)) {
+      d = await preguntar(`<h2>Número de garantía</h2><label>El número que dio el portal<input name="numero" required></label><label>Monto estimado, si lo dio<input name="monto" type="number" step="0.01" min="0"></label>`, 'Guardar');
+      if (!d) return;
+    }
+    await api(`/api/orden/${b.dataset.id}/numero`, 'POST', {numero: d.numero, monto: d.monto ? +d.monto : null});
+    if (actual) location.hash = '#garantias'; else await refrescar();
+  },
+  async regresar(b) {
+    document.activeElement.blur(); await cadena;
+    const suyas = ['modelo', 'partes', 'falla', 'fecha_reparacion', 'numero_serie', 'tipo'];
+    const texto = [...actual.bloqueos, ...actual.avisos].filter(x => suyas.includes(x.campo)).map(x => x.texto).join(' ');
+    const d = await preguntar(`<h2>Regresar al técnico</h2><label>¿Qué debe corregir?<textarea name="nota" maxlength="500" required>${esc(texto)}</textarea></label><p>La verá en Taller. Cuando la corrija, vuelve sola a Por revisar.</p>`, 'Regresar');
+    if (!d) return;
+    await api(`/api/orden/${b.dataset.id}/regresar`, 'POST', {nota: d.nota}); location.hash = '#garantias'; avisar('Regresada al técnico');
+  },
+  async borrar(b) {
+    if (!await preguntar('<h2>¿Borrar esta orden?</h2><p>Se borran sus datos y sus hojas escaneadas. No se puede deshacer.</p>', 'Borrar', 'peligro')) return;
+    await api('/api/orden/' + b.dataset.id, 'DELETE'); if (actual) location.hash = '#garantias'; else await refrescar();
+  },
+  async tipo(b) { await api('/api/pagina/' + b.dataset.id, 'POST', {tipo: b.dataset.t}); await abrirRevision(actual.id); },
+  async releer() { await api(`/api/orden/${actual.id}/releer`, 'POST', {}); location.hash = '#garantias'; },
+  ir(b) { const e = $(`[data-campo="${b.dataset.c}"]`) || $('.visor'); e?.scrollIntoView({block: 'center'}); $('input,select,textarea,button', e || vista)?.focus({preventScroll: true}); },
+  bien: b => guardar(confirmado(b.dataset.c)),
+  pieza() { guardarPartes(p => p.push({numero: '', descripcion: '', cantidad: 1})); pintarPartes(); $('.parte:last-child input').focus(); },
+  quitar(b) { guardarPartes(p => p.splice(+b.dataset.i, 1)); pintarPartes(); },
+  cliente() { $('#clientes').insertAdjacentHTML('beforeend', filaCliente()); $('#clientes tr:last-child input').focus(); },
+  quitarcliente: b => b.closest('tr').remove(),
+};
+vista.addEventListener('click', e => {
+  if (e.target.matches('.visor img')) return e.target.classList.toggle('cerca');
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  const a = b.dataset.a;
+  intenta(async () => {
+    if (ACCIONES[a]) return ACCIONES[a](b);
+    await api(`/api/orden/${b.dataset.id}/${a}`, 'POST', {});
+    await refrescar();
+  });
+});
+iniciar();
+</script>
+</body>
+</html>
